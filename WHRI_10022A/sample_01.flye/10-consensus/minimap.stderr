@@ -1,0 +1,12 @@
+[samfaipath] build FASTA index...
+[M::mm_idx_gen::0.045*1.09] collected minimizers
+[M::mm_idx_gen::0.078*5.01] sorted minimizers
+[M::main::0.078*5.01] loaded/built the index for 22 target sequence(s)
+[M::mm_mapopt_update::0.087*4.59] mid_occ = 10
+[M::mm_idx_stat] kmer size: 17; skip: 10; is_hpc: 0; #seq: 22
+[M::mm_idx_stat::0.093*4.35] distinct minimizers: 130165 (99.47% are singletons); average occurrences: 1.012; average spacing: 5.510; total length: 725770
+[M::worker_pipeline::0.302*6.86] mapped 209 sequences
+[M::main] Version: 2.24-r1155-dirty
+[M::main] CMD: flye-minimap2 -x map-ont -t 16 -k 17 -a -p 0.5 -N 10 --sam-hit-only -L -K 1G -z 1000 -Q --secondary-seq -I 64G /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_10022A/sample_01.flye/00-assembly/draft_assembly.fasta /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_10022A/SRR25378139.nanopore.subsamples/sample_01.fastq
+[M::main] Real time: 0.318 sec; CPU: 2.087 sec; Peak RSS: 0.203 GB
+[bam_sort_core] merging from 0 files and 4 in-memory blocks...

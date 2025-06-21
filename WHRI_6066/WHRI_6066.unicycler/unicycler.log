@@ -1,0 +1,848 @@
+
+Starting Unicycler (2024-08-20 16:26:41)
+----------------------------------------
+    Welcome to Unicycler, an assembly pipeline for bacterial genomes. Since you provided both short and long reads, Unicycler will perform a hybrid assembly. It will first use SPAdes to make a short-read assembly graph, and then it will use various methods to scaffold that graph with the long reads.
+    For more information, please see https://github.com/rrwick/Unicycler
+
+Command: /data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25205253_1_val_1.fq.gz -2 SRR25205253_2_val_2.fq.gz -l SRR27397679.filtlong.fastq.gz -o WHRI_6066.unicycler
+
+Unicycler version: v0.5.1
+Using 8 threads
+
+Making output directory:
+  /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler
+
+Dependencies:
+  Program       Version   Status
+  spades.py     4.0.0     good  
+  racon         1.5.0     good  
+  makeblastdb   2.12.0+   good  
+  tblastn       2.12.0+   good  
+
+
+Choosing k-mer range for assembly (2024-08-20 16:27:08)
+-------------------------------------------------------
+    Unicycler chooses a k-mer range for SPAdes based on the length of the input reads. It uses a wide range of many k-mer sizes to maximise the chance of finding an ideal assembly.
+
+SPAdes maximum k-mer: 127
+Median read length: 151
+K-mer range: 27, 53, 71, 87, 99, 111, 119, 127
+
+
+SPAdes assemblies (2024-08-20 16:27:32)
+---------------------------------------
+    Unicycler now uses SPAdes to assemble the short reads. It scores the assembly graph for each k-mer using the number of contigs (fewer is better) and the number of dead ends (fewer is better). The score function is 1/(c*(d+2)), where c is the contig count and d is the dead end count.
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27 --threads 8 --gfa11 --isolate -1 /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/SRR25205253_1_val_1.fq.gz -2 /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/SRR25205253_2_val_2.fq.gz -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53 --threads 8 --gfa11 --restart-from k27 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71 --threads 8 --gfa11 --restart-from k53 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71,87 --threads 8 --gfa11 --restart-from k71 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71,87,99 --threads 8 --gfa11 --restart-from k87 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71,87,99,111 --threads 8 --gfa11 --restart-from k99 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71,87,99,111,119 --threads 8 --gfa11 --restart-from k111 -m 1024
+
+spades.py -o /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly -k 27,53,71,87,99,111,119,127 --threads 8 --gfa11 --restart-from k119 -m 1024
+
+K-mer   Contigs   Dead ends   Score      
+   27                         too complex
+   53       931          28      3.58e-05
+   71       633          29      5.10e-05
+   87       469          28      7.11e-05
+   99       403          28      8.27e-05
+  111       348          29      9.27e-05
+  119       330          29      9.78e-05
+  127       316          29      1.02e-04 ← best
+
+Read depth filter: removed 28 contigs totalling 8467 bp
+Deleting /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/spades_assembly/
+
+
+Determining graph multiplicity (2024-08-20 17:30:45)
+----------------------------------------------------
+    Multiplicity is the number of times a sequence occurs in the underlying sequence. Single-copy contigs (those with a multiplicity of one, occurring only once in the underlying sequence) are particularly useful.
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/002_depth_filter.gfa
+
+
+Cleaning graph (2024-08-20 17:30:45)
+------------------------------------
+    Unicycler now performs various cleaning procedures on the graph to remove overlaps and simplify the graph structure. The end result is a graph ready for bridging.
+
+Graph overlaps removed
+
+Removed zero-length segments:
+    167, 169, 171, 172, 173, 179, 180, 183, 185, 186, 194, 195, 196, 197, 200, 201, 209, 212, 222, 231, 235, 236, 237, 240, 260, 261, 270, 284, 290, 298, 299, 309
+
+Removed zero-length segments:
+    274, 287
+
+Removed zero-length segments:
+    184, 263, 272, 312
+
+Merged small segments:
+    246, 247, 249, 251, 252, 253, 254, 255, 256, 257, 258, 262, 264, 265, 266, 267, 269, 273, 275, 277, 279, 280, 281, 282, 283, 285, 286, 288, 289, 291, 292, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 308, 310, 311, 313
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/003_overlaps_removed.gfa
+
+    Unicycler now selects a set of anchor contigs from the single-copy contigs. These are the contigs which will be connected via bridges to form the final assembly.
+
+92 anchor segments (4,893,020 bp) out of 232 total segments (4,945,927 bp)
+
+
+Creating SPAdes contig bridges (2024-08-20 17:30:46)
+----------------------------------------------------
+    SPAdes uses paired-end information to perform repeat resolution (RR) and produce contigs from the assembly graph. SPAdes saves the graph paths corresponding to these contigs in the contigs.paths file. When one of these paths contains two or more anchor contigs, Unicycler can create a bridge from the path.
+
+                                           Bridge
+Start             Path            End     quality
+  -58             159             93         59.9
+  -41             104             62         18.7
+  -16             132             52         62.9
+  -15         -167 → -211         23         63.0
+  -10             -159            86         61.5
+    4             151             -91        63.2
+    9             -158            31         62.9
+   12             154             88         63.1
+   13       164 → 223 → 150       21         63.2
+   15          211 → 167          51         62.6
+   25             -183            42         63.2
+   28          147 → 177          60         62.2
+   29             -161            35         62.9
+   34      -150 → -224 → -164     70         63.2
+   46       138 → -102 → 138      -63        10.2
+   50             -104            -62        18.8
+   57             158             20         63.1
+   60             219             2          40.8
+   61             161             9          62.7
+   68             -168            11         63.2
+   78             168             29         61.7
+   81             -132            12         60.7
+   88             154             24         63.1
+   92   -165 → 175 → 127 → -183   43         30.3
+
+
+Creating loop unrolling bridges (2024-08-20 17:30:46)
+-----------------------------------------------------
+    When a SPAdes contig path connects an anchor contig with the middle contig of a simple loop, Unicycler concludes that the sequences are contiguous (i.e. the loop is not a separate piece of DNA). It then uses the read depth of the middle and repeat contigs to guess the number of times to traverse the loop and makes a bridge.
+
+                                  Loop count   Loop count    Loop    Bridge
+Start   Repeat   Middle     End    by repeat    by middle   count   quality
+   63     -138      102     -46         0.95         1.01       1      44.6
+   12      154       88      24         1.33         1.02       1      43.4
+
+
+Loading reads (2024-08-20 17:30:46)
+-----------------------------------
+2,730 / 2,730 (100.0%) - 44,797,133 bp
+
+
+Assembling contigs and long reads with miniasm (2024-08-20 17:30:51)
+--------------------------------------------------------------------
+    Unicycler uses miniasm to construct a string graph assembly using both the short read contigs and the long reads. It will then use the resulting string graph to produce bridges between contigs. This method requires decent coverage of long reads and therefore may not be fruitful if long reads are sparse. However, it does not rely on the short read assembly graph having good connectivity and is able to bridge an assembly graph even when it contains many dead ends.
+    Unicycler uses two types of "reads" as assembly input: anchor contigs from the short-read assembly and actual long reads which overlap two or more of these contigs. It then assembles them with miniasm.
+
+Aligning long reads to graph using minimap
+
+Saving to /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/01_assembly_reads.fastq:
+  92 short-read contigs
+  741 long reads
+
+Finding overlaps with minimap... 
+success
+  11,201 overlaps
+
+Assembling reads with miniasm... 
+success
+  233 segments, 220 links
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/11_branching_paths_removed.gfa
+Merging segments into unitigs:
+  13 linear unitigs
+  total size = 4,669,807 bp
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/12_unitig_graph.gfa
+
+
+Polishing miniasm assembly with Racon (2024-08-20 17:31:05)
+-----------------------------------------------------------
+    Unicycler now uses Racon to polish the miniasm assembly. It does multiple rounds of polishing to get the best consensus. Circular unitigs are rotated between rounds such that all parts (including the ends) are polished well.
+
+Saving to /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/racon_polish/polishing_reads.fastq:
+  92 short-read contigs
+  2,730 long reads
+
+Polish       Assembly          Mapping
+round            size          quality
+begin       4,669,807         2,258.67
+1           4,687,618         2,371.45
+
+Best polish: /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/racon_polish/006_rotated.fasta
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/13_racon_polished.gfa
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/004_long_read_assembly.gfa
+
+    Contigs in the short-read assembly graph which end in dead ends may contain bogus sequence near the dead end. Unicycler therefore uses the read clipping values from the miniasm assembly to trim these dead ends to only the parts which aligned well to long reads.
+
+                       Trimmed   Trimmed             
+            Previous      from      from        Final
+Segment       length     start       end       length
+14            98,424         -         3       98,421
+23            79,396         -         4       79,392
+24            79,002         -        16       78,986
+28            71,515         4         -       71,511
+34            54,899         3         -       54,896
+37            46,719         -        11       46,708
+39            46,043        53        13       45,977
+41            41,442         -         4       41,438
+47            32,835         -         2       32,833
+48            30,166         -         2       30,164
+53            28,087        13         -       28,074
+56            21,642         -         1       21,641
+68            11,727        10         -       11,717
+69            10,458        14         -       10,444
+6            156,916         -         1      156,915
+73             8,758        11         -        8,747
+75             7,922         -         1        7,921
+78             6,042         8         -        6,034
+83             5,589         -         3        5,586
+90             4,631        14         -        4,617
+
+    Unicycler now places the single copy contigs back into the unitig graph. This serves two purposes: a) it replaces long read assembly sequences (which may be error prone) with Illumina assembly sequence (which is probably quite accurate), improving the assembly quality, and b) it defines inter-contig sequences for use in building bridges.
+
+Searching for contigs using 5,000 bp of contig ends.
+
+Contig   Result               Start pos   End pos   Strand
+     1   found in unitig 1      1129166   1359135        +
+     2   found in unitig 2          125    227093        +
+     3   found in unitig 3        54441    274798        +
+     4   found in unitig 3       285461    467700        +
+     5   found in unitig 7            0    180064        +
+     6   found in unitig 2       418328    575235        +
+     7   found in unitig 1       653850    808585        +
+     8   found in unitig 10           0    150649        -
+     9   found in unitig 5       111634    260415        -
+    10   not found                                        
+    11   found in unitig 1       377010    489180        +
+    12   found in unitig 6        84046    195877        -
+    13   found in unitig 1       896394   1005359        +
+    14   found in unitig 4       227246    325663        -
+    15   found in unitig 9        28984    126091        -
+    16   found in unitig 12        2922     99464        -
+    17   not found                                        
+    18   found in unitig 13           0     91501        +
+    19   found in unitig 2       295188    383997        -
+    20   found in unitig 1        69643    158654        +
+    21   found in unitig 1      1005636   1089430        +
+    22   found in unitig 1       809815    889958        +
+    23   found in unitig 9       126236    205629        +
+    24   found in unitig 6            0     78981        -
+    25   found in unitig 11       30379    107889        +
+    26   found in unitig 4       121805    195348        -
+    27   not found                                        
+    28   found in unitig 8       127030    198540        +
+    29   found in unitig 1       542344    612113        -
+    30   found in unitig 2       227944    294116        -
+    31   found in unitig 5        45578    111499        -
+    32   found in unitig 1       267891    324771        -
+    33   not found                                        
+    34   found in unitig 8        72064    126957        -
+    35   found in unitig 1       490298    542217        -
+    36   found in unitig 4        65234    115833        -
+    37   found in unitig 3         7496     54204        +
+    38   found in unitig 4       331395    378140        -
+    39   found in unitig 1       165461    211432        +
+    40   not found                                        
+    41   found in unitig 8        19939     61374        +
+    42   found in unitig 11      107957    147819        +
+    43   found in unitig 1       220070    259614        -
+    44   found in unitig 4            0     39328        +
+    45   not found                                        
+    46   found in unitig 6       202754    238273        +
+    47   found in unitig 1       618333    651165        -
+    48   found in unitig 4       196459    226798        +
+    49   found in unitig 5        11616     41065        +
+    50   found in unitig 11         386     29366        -
+    51   found in unitig 9            0     28839        -
+    52   found in unitig 12       99763    128335        +
+    53   not found                                        
+    54   found in unitig 2       385156    412357        +
+    55   not found                                        
+    56   found in unitig 11      148599    170239        +
+    57   found in unitig 1        48916     69511        +
+    58   found in unitig 4        44394     64033        +
+    59   not found                                        
+    60   found in unitig 8       198789    216206        +
+    61   found in unitig 5       260541    277061        -
+    62   found in unitig 8         2591     18716        -
+    63   not found                                        
+    64   found in unitig 13       92725    107390        -
+    65   found in unitig 1        34041     48075        +
+    66   found in unitig 1      1112375   1124920        +
+    67   found in unitig 2       586486    599009        +
+    68   found in unitig 1       365167    376883        +
+    69   found in unitig 2       575191    585635        +
+    70   found in unitig 8        62315     71786        -
+    71   found in unitig 1      1090654   1099455        -
+    72   found in unitig 1      1102516   1111294        +
+    73   found in unitig 3       275365    284114        +
+    74   found in unitig 1       211556    219999        -
+    75   found in unitig 9       205860    213779        +
+    76   found in unitig 5         2788     10562        +
+    77   found in unitig 13      117775    123947        -
+    78   found in unitig 1       612240    618274        -
+    80   not found                                        
+    81   found in unitig 6       196176    201900        -
+    82   found in unitig 13      108243    113896        +
+    83   found in unitig 1       159813    165399        +
+    84   found in unitig 3          576      6297        -
+    85   not found                                        
+    86   not found                                        
+    87   found in unitig 1       326120    331110        -
+    88   found in unitig 6        79124     83903        -
+    89   found in unitig 1       890811    895452        -
+    90   found in unitig 4       326516    331133        -
+    91   found in unitig 3       467849    472456        -
+    92   found in unitig 1       260252    264603        -
+    93   found in unitig 4        40180     44263        -
+
+Searching for contigs using 2,500 bp of contig ends.
+
+Contig   Result      Start pos   End pos   Strand
+    10   not found                               
+    17   not found                               
+    27   not found                               
+    33   not found                               
+    40   not found                               
+    45   not found                               
+    53   not found                               
+    55   not found                               
+    59   not found                               
+    63   not found                               
+    80   not found                               
+    85   not found                               
+    86   not found                               
+
+Searching for contigs using 1,000 bp of contig ends.
+
+Contig   Result              Start pos   End pos   Strand
+    10   not found                                       
+    17   not found                                       
+    27   not found                                       
+    33   found in unitig 3      476228    531856        -
+    40   not found                                       
+    45   not found                                       
+    53   found in unitig 1      336616    364947        -
+    55   found in unitig 1           0     26111        -
+    59   not found                                       
+    63   not found                                       
+    80   not found                                       
+    85   not found                                       
+    86   not found                                       
+
+Searching for contigs using 500 bp of contig ends.
+
+Contig   Result      Start pos   End pos   Strand
+    10   not found                               
+    17   not found                               
+    27   not found                               
+    40   not found                               
+    45   not found                               
+    59   not found                               
+    63   not found                               
+    80   not found                               
+    85   not found                               
+    86   not found                               
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/miniasm_assembly/14_contigs_placed.gfa
+
+
+Creating miniasm/Racon bridges (2024-08-20 17:32:11)
+----------------------------------------------------
+    Now that the miniasm/Racon string graph is complete, Unicycler will use it to build bridges between anchor segments.
+
+       Start → end     Best path                                 Quality
+ 1/69    -55 → 65      -145, 232, -208, 131, -139, -116, 97,      62.145
+                       166, -108, -140, 99, 186, -188, -143,            
+                       -182, -228, -152, -189, 200, 129, 215,           
+                       201, 217, -157                                   
+ 2/69    -32 → -87     -124, -144, -198, -149, -133, 185, 194,    87.507
+                       141                                              
+ 3/69    -87 → -53     -141, 195, 184, 133, 149, 199, 144,        65.128
+                       -125, -148, -127, -121, -226, 120, -101,         
+                       140, -107, -166                                  
+ 4/69    -53 → 68                                                 97.859
+ 5/69     68 → 11      -168                                       98.728
+ 6/69     11 → -35     -190, -204, -217, -201, -215, -129,        90.234
+                       -200, 187, 152, 230, 162, -163, 212,             
+                       -172                                             
+ 7/69    -35 → -29     161                                        98.158
+ 8/69    -29 → -78     -168                                       96.378
+ 9/69    -78 → -47                                                98.846
+10/69    -47 → 7       -115, 165, 117, 170, -137, -178, -146,     80.629
+                       -130, -135, -126, 179                            
+11/69      7 → 22      220, 116, 139, -131, 207, -231, 145        89.574
+12/69     65 → 57      171, 202, -169, 180, -118, -218, 192       91.436
+13/69     22 → -89     -192, 218, 118, -181, -176, -205, -210,    87.273
+                       -160                                             
+14/69    -89 → 13      -213, 163, -162, -230, -152, -187, -214,   86.478
+                       203, 129, 215, 201, 217, 204                     
+15/69     13 → 21      164, 223, 150                              97.326
+16/69     21 → -71     -145, 232, -207, 131, -139, -116           89.629
+17/69    -71 → 72      172, -212, 163, -162, -230, -152, -187,    78.359
+                       200, 129, 215, 201, 217, 204, 190, 109,          
+                       140, 108, -166                                   
+18/69     72 → 66      -115, 165, 117                             90.357
+19/69     66 → 1       116, 139, -131, 207, -232, 145, 100,       73.517
+                       116, 139, -131, 208, -232, 145                   
+20/69      2 → -30     -192, 218, 118, -180, 169, -202, -171      92.441
+21/69     57 → 20      158                                        98.466
+22/69    -30 → -19     126, -134, 130, 146                        90.744
+23/69    -19 → 54      186, -188, -143, -182, -228, -152, -189,   89.225
+                       200, 129, 215, 201, 217, -157                    
+24/69     54 → 6       -79                                        67.273
+25/69     69 → 67      171, 202, -169, 180, -118, -218, 192       91.888
+26/69    -84 → 37      183, -127, -121, -227, 120                 82.064
+27/69     37 → 3                                                  95.811
+28/69      3 → 73                                                 94.762
+29/69     20 → 83      157, -217, -201, -215, -129, -200, 189,    88.116
+                       152, 228, 182, 143, 188, -186                    
+30/69     73 → 4       -124, -144, -198, -149, -133, 185, 194,    88.736
+                       141                                              
+31/69      4 → -91     151                                        98.521
+32/69    -91 → -33     142, 203, 129, 215, 122, 151, 96, 167      75.357
+33/69     44 → -93     206, -177, -147, 181, -118, -218, 192      91.716
+34/69    -93 → 58      -159                                       93.519
+35/69     58 → -36     140, 108, -166                             89.266
+36/69    -36 → -26     -79                                        66.750
+37/69    -26 → 48      166, -108, -140                            74.877
+38/69     48 → -14                                                91.769
+39/69     83 → 39                                                 95.889
+40/69    -14 → -90     -192, 218, 118, -180, 169, -202, 177,      87.482
+                       -206                                             
+41/69    -90 → -38                                                96.532
+42/69     76 → 49      -204, -217, -201, -215, -129, -203,        90.609
+                       -142, 156, -163, 212, -172                       
+43/69     49 → -31     140, 108, -166, 98, -188, -143, -110,      72.391
+                       -157                                             
+44/69    -31 → -9      158                                        98.207
+45/69     -9 → -61     -161                                       97.823
+46/69    -24 → -88     -154                                       98.420
+47/69     39 → -74                                                98.468
+48/69    -88 → -12     -154                                       98.443
+49/69    -12 → -81     132                                        93.273
+50/69    -81 → 46      160, 197, 176, 181, -118, -218, 192        89.137
+51/69    -62 → 41      -104                                       88.994
+52/69     41 → -70                                                90.337
+53/69    -70 → -34     164, 224, 150                              97.298
+54/69    -34 → 28                                                 99.110
+55/69    -74 → -43                                                97.499
+56/69     28 → 60      147, 177                                   95.920
+57/69    -51 → -15     -167, -211                                 97.589
+58/69    -15 → 23      -167, -211                                 98.196
+59/69     23 → 75                                                 97.685
+60/69    -50 → 25      -201, -215, -129, -200, 189, 152, 228,     91.157
+                       182, 143, 212, -172                              
+61/69     25 → 42      -183                                       99.250
+62/69    -43 → -92     183, -127, -175, 165                       93.914
+63/69     42 → 56      171, 216, 210, -169, 180, -118             92.577
+64/69    -16 → 52      132                                        96.672
+65/69     18 → -64     116, 139, -131, 207, -231, 145             89.377
+66/69    -64 → 82      206, -177, -147, 181, -118, -218, -191     92.378
+67/69     82 → -77     -145, 231, -207, 131, -139, -116, -128,    75.034
+                       -178, -193, -145, 232, -207, 131, -139,          
+                       -116, -130, -135, -126, 179                      
+68/69    -92 → -32     -145, 232, -208, 131, -139, -116, 106,     77.285
+                       -170, -117, -165, 115                            
+69/69      6 → 69                                                 99.466
+
+
+Creating simple long read bridges (2024-08-20 17:32:37)
+-------------------------------------------------------
+    Unicycler uses long read alignments (from minimap) to resolve simple repeat structures in the graph. This takes care of some "low-hanging fruit" of the graph simplification.
+
+Aligning long reads to graph using minimap
+
+    Two-way junctions are defined as cases where two graph contigs (A and B) join together (C) and then split apart again (D and E). This usually represents a simple 2-copy repeat, and there are two possible options for its resolution: (A→C→D and B→C→E) or (A→C→E and B→C→D). Each read which spans such a junction gets to "vote" for option 1, option 2 or neither. Unicycler creates a bridge at each junction for the most voted for option.
+
+                                                 Op. 1   Op. 2   Neither   Final    Bridge
+Junction       Option 1           Option 2       votes   votes     votes     op.   quality
+     159   -86 → 159 → 10,    -86 → 159 → 93,       12       0         1       1      87.1
+            -58 → 159 → 93     -58 → 159 → 10                                             
+     154    12 → 154 → 24,     12 → 154 → 88,        0      11         0       2      99.8
+            88 → 154 → 88      88 → 154 → 24                                              
+     132   -16 → 132 → -81,   -16 → 132 → 52,        0      13         2       2      82.2
+            -12 → 132 → 52    -12 → 132 → -81                                             
+     104   -41 → 104 → -50,   -41 → 104 → 62,        0      12         1       2      92.0
+            62 → 104 → 62      62 → 104 → -50                                             
+      79    -6 → 79 → -54,    -6 → 79 → 36, 26      11       0         2       1      82.3
+             26 → 79 → 36        → 79 → -54                                               
+     168   -11 → 168 → -68,   -11 → 168 → 29,       19       0         0       1      97.6
+            78 → 168 → 29      78 → 168 → -68                                             
+
+    Simple loops are parts of the graph where two contigs (A and B) are connected via a repeat (C) which loops back to itself (via D). It is possible to traverse the loop zero times (A→C→B), one time (A→C→D→C→B), two times (A→C→D→C→D→C→B), etc. Long reads which span the loop inform which is the correct number of times through. In this step, such reads are found and each is aligned against alternative loop counts. A reads casts its "vote" for the loop count it agrees best with, and Unicycler creates a bridge using the most voted for count.
+
+                                   Read                         Loop    Bridge
+Start   Repeat   Middle     End   count   Read votes           count   quality
+   12      154       88      24       3   1 loop: 3 votes          1     100.0
+   60      219                2       5   6 loops: 1 vote         10      43.6
+                                          9 loops: 1 vote                     
+                                          10 loops: 3 votes                   
+   63     -138      102     -46       6   1 loop: 6 votes          1      99.9
+
+
+Determining low score threshold (2024-08-20 17:33:05)
+-----------------------------------------------------
+    Before conducting semi-global alignment of the long reads to the assembly graph, Unicycler must determine a minimum alignment score threshold such that nonsense alignments are excluded. To choose a threshold automatically, it examines alignments between random sequences and selects a score a few standard deviations above the mean.
+
+Automatically choosing a threshold using random alignment scores.
+
+Random alignment mean score: 61.66
+         standard deviation:  1.31
+        Low score threshold: 61.66 + (7 x 1.31) = 70.86
+
+
+Aligning reads (2024-08-20 17:33:06)
+------------------------------------
+2,730 / 2,730 (100.0%)
+
+
+Read alignment summary (2024-08-20 17:46:17)
+--------------------------------------------
+Total read count:             2,730
+Fully aligned reads:          2,082
+Partially aligned reads:        635
+Unaligned reads:                 13
+Total bases aligned:     44,079,797 bp
+Mean alignment identity:         93.0%
+
+Deleting /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/read_alignment/
+
+
+Building long read bridges (2024-08-20 17:46:17)
+------------------------------------------------
+    Unicycler uses the long read alignments to produce bridges between anchor segments. These bridges can be formed using as few as one long read, giving Unicycler the ability to bridge the graph even when long-read depth is low.
+
+         Start → end     Best path                                 Quality
+  1/114     48 → 7                                                  21.614
+  2/114      6 → 67                                                 16.484
+  3/114      3 → 4                                                  17.374
+  4/114     56 → -23                                                28.675
+  5/114     43 → -39                                                28.547
+  6/114     33 → -4      -167, -96, -151, -122, -215, -129, -203,   61.200
+                         -142, 91, -151                                   
+  7/114    -12 → 46      132, -81, 160, 197, 176, 181, -118,        71.678
+                         -218, 192                                        
+  8/114      1 → 37      191, 218, 118, -181, 147, 177, 209, -84,   33.854
+                         183, -127, -121, -227, 120                       
+  9/114     20 → 39                                                 30.345
+ 10/114     21 → 72                                                  8.775
+ 11/114     32 → 43      -115, 165, 117, 170, -106, 116, 139,       58.034
+                         -131, 208, -232, 145, 92, -165, 175,             
+                         127, -183                                        
+ 12/114     47 → 29                                                 29.788
+ 13/114     54 → 6       -79                                        91.788
+ 14/114     38 → 14                                                 24.464
+ 15/114    -55 → 65      -145, 232, -208, 131, -139, -116, 97,      85.024
+                         166, -108, -140, 99, 186, -188, -143,            
+                         -182, -228, -152, -189, 200, 129, 215,           
+                         201, 217, -157                                   
+ 16/114     83 → 10                                                 23.639
+ 17/114     54 → 20                                                  9.244
+ 18/114     12 → 24      154, 88, 154                               48.601
+ 19/114     44 → 58      206, -177, -147, 181, -118, -218, 192,     32.736
+                         -93, -159                                        
+ 20/114     22 → 13      -192, 218, 118, -181, -176, -205, -210,    38.238
+                         -160, -89, -213, 163, -162, -230, -152,          
+                         -187, -214, 203, 129, 215, 201, 217, 204         
+ 21/114     -8 → 59                                                 22.248
+ 22/114     59 → 63                                                 21.914
+ 23/114     26 → 36      79                                         88.691
+ 24/114     -1 → 92                                                  8.652
+ 25/114     49 → -31     140, 108, -166, 98, -188, -143, -110,      74.559
+                         -157                                             
+ 26/114     33 → 91      -167, -96, -151, -122, -215, -129, -203,   84.585
+                         -142                                             
+ 27/114    -27 → 61      116, 139, -131, 207, -232, 145, 103,       77.374
+                         191, 218, 118, -181, 169, -202, 177, 209         
+ 28/114     32 → 92      -115, 165, 117, 170, -106, 116, 139,       85.305
+                         -131, 208, -232, 145                             
+ 29/114    -72 → 89      166, -108, -140, -109, -190, -204, -217,   19.064
+                         -201, -215, -129, -200, 187, 152, 230,           
+                         162, -163, 213                                   
+ 30/114      5 → 40      -145, 232, -208, 131, -139, -116, 94,      88.959
+                         220, 116, 139, 221, 166, -108, -140,             
+                         -131, 207, -231, 145                             
+ 31/114     -7 → 47      -179, 126, 135, 130, 146, 178, 137,        91.585
+                         -170, -117, -165, 115                            
+ 32/114     86 → -45     116, 196, 166, -108, -140, 222, 139,       65.404
+                         -131, 208, -232, 145                             
+ 33/114    -71 → 72      172, -212, 163, -162, -230, -152, -187,    74.668
+                         200, 129, 215, 201, 217, 204, 190, 109,          
+                         140, 108, -166                                   
+ 34/114     63 → -46     -138, 102, -138                            89.004
+ 35/114     52 → 80      -141, -194, 184, 133, -170, -117, -165,    85.094
+                         115                                              
+ 36/114     82 → -77     -145, 231, -207, 131, -139, -116, -128,    68.675
+                         -178, -193, -145, 232, -207, 131, -139,          
+                         -116, -130, -135, -126, 179                      
+ 37/114     73 → 4       -124, -144, -198, -149, -133, 185, 194,    73.853
+                         141                                              
+ 38/114     55 → 38      -141, 195, 184, 133, 149, 199, 144, -125   65.795
+ 39/114    -77 → 85      125, -144, -199, 119, 185, 194, 141        75.702
+ 40/114     53 → 32      166, 107, -140, 101, -120, 226, 121,       53.926
+                         127, 148, 125, -144, -199, -149, -133,           
+                         -184, -195, 141, 87, -141, -194, -185,           
+                         133, 149, 198, 144, 124                          
+ 41/114     64 → -18     -145, 231, -207, 131, -139, -116           89.396
+ 42/114     87 → 32      -141, -194, -185, 133, 149, 198, 144,      83.387
+                         124                                              
+ 43/114    -41 → 62      104                                        87.014
+ 44/114     71 → -21     116, 139, -131, 207, -232, 145             78.465
+ 45/114     53 → 87      166, 107, -140, 101, -120, 226, 121,       63.924
+                         127, 148, 125, -144, -199, -149, -133,           
+                         -184, -195, 141                                  
+ 46/114     16 → 45      116, 139, -131, 207, -232, 145             75.268
+ 47/114      7 → 22      220, 116, 139, -131, 207, -231, 145        90.898
+ 48/114     80 → -8      -179, 126, 135, 130, 146, 178              53.296
+ 49/114     67 → -17     -145, 232, -207, 131, -139, -116           71.438
+ 50/114     85 → -10     -170, -117, -165, 115                      43.179
+ 51/114    -26 → 48      166, -108, -140                            88.749
+ 52/114     62 → -50     104                                        73.586
+ 53/114    -37 → 84      -120, 227, 121, 127, -183                  58.995
+ 54/114     58 → -36     140, 108, -166                             84.770
+ 55/114    -19 → 54      186, -188, -143, -182, -228, -152, -189,   78.352
+                         200, 129, 215, 201, 217, -157                    
+ 56/114     20 → 83      157, -217, -201, -215, -129, -200, 189,    81.921
+                         152, 228, 182, 143, 188, -186                    
+ 57/114     35 → -11     172, -212, 163, -162, -230, -152, -187,    90.293
+                         200, 129, 215, 201, 217, 204, 190                
+ 58/114     72 → 66      -115, 165, 117                             85.444
+ 59/114     19 → 30      -146, -130, 134, -126                      87.627
+ 60/114     48 → -14                                                86.824
+ 61/114    -65 → 89      157, -217, -201, -215, -129, -200, 189,    16.229
+                         152, 228, 162, -163, 213                         
+ 62/114     40 → 33      -129, -200, 189, 152, 228, 162, -163,      58.673
+                         213, -172                                        
+ 63/114     76 → 49      -204, -217, -201, -215, -129, -203,        86.604
+                         -142, 156, -163, 212, -172                       
+ 64/114     70 → -41                                                63.586
+ 65/114    -25 → 50      172, -212, -143, -182, -228, -152, -189,   88.112
+                         200, 129, 215, 201                               
+ 66/114     89 → -22     160, 210, 205, 176, 181, -118, -218, 192   76.084
+ 67/114     93 → -44     -192, 218, 118, -181, 147, 177, -206       82.631
+ 68/114     90 → 14      206, -177, 202, -169, 180, -118, -218,     81.446
+                         192                                              
+ 69/114     30 → -2      171, 202, -169, 180, -118, -218, 192       86.737
+ 70/114    -64 → 82      206, -177, -147, 181, -118, -218, -191     70.182
+ 71/114     65 → 57      171, 202, -169, 180, -118, -218, 192       80.764
+ 72/114     69 → 67      171, 202, -169, 180, -118, -218, 192       77.382
+ 73/114    -46 → 81      -192, 218, 118, -181, -176, -197, -160     63.812
+ 74/114     84 → -1      -209, -177, -147, 181, -118, -218, -191    58.718
+ 75/114     90 → 56      206, -177, 202, -169, 180, -118            17.794
+ 76/114     27 → 18      -192, 218, 118, -181, 147, 177, -206       68.441
+ 77/114    -16 → 52      132                                        89.639
+ 78/114    -17 → 44      -192, 218, 118, -180, 169, -202, 177,      64.651
+                         -206                                             
+ 79/114     81 → 12      -132                                       80.972
+ 80/114     13 → 21      164, 223, 150                              79.485
+ 81/114     38 → 90                                                 77.061
+ 82/114     28 → 60      147, 177                                   87.762
+ 83/114     75 → -56                                                71.488
+ 84/114      3 → 73                                                 75.405
+ 85/114     34 → 70      -150, -224, -164                           85.671
+ 86/114     23 → 75                                                 78.677
+ 87/114     91 → -4      -151                                       83.120
+ 88/114     37 → 3                                                  86.102
+ 89/114    -53 → 68                                                 91.764
+ 90/114     12 → 88      154                                        81.210
+ 91/114     88 → 24      154                                        69.522
+ 92/114     15 → 51      211, 167                                   88.273
+ 93/114    -10 → 86      -159                                       76.995
+ 94/114    -58 → 93      159                                        69.532
+ 95/114     29 → 35      -161                                       68.720
+ 96/114      9 → 31      -158                                       89.533
+ 97/114     57 → 20      158                                        73.729
+ 98/114     78 → 29      168                                        69.573
+ 99/114    -15 → 23      -167, -211                                 86.976
+100/114     68 → 11      -168                                       88.091
+101/114    -28 → 34                                                 96.185
+102/114     61 → 9       161                                        74.711
+103/114     74 → -39                                                87.435
+104/114     83 → 39                                                 90.214
+105/114     25 → 42      -183                                       88.144
+106/114     24 → 5                                                  69.922
+107/114     60 → 2       219, 219, 219, 219                          0.190
+108/114     43 → 74                                                 92.315
+109/114     47 → 78                                                 92.393
+110/114     92 → 43      -165, 175, 127, -183                       84.945
+111/114     42 → 56      171, 216, 210, -169, 180, -118             83.113
+112/114    -13 → 89      -204, -217, -201, -215, -129, -203, 214,   78.287
+                         187, 152, 230, 162, -163, 213                    
+113/114     66 → 1       116, 139, -131, 207, -232, 145, 100,       86.816
+                         116, 139, -131, 208, -232, 145                   
+114/114     51 → 76      -115, 165, 117, 170, 95, 116, 139, -131,   66.374
+                         207, -231, 145                                   
+
+
+Applying bridges (2024-08-20 17:46:46)
+--------------------------------------
+    Unicycler now applies to the graph in decreasing order of quality. This ensures that when multiple, contradictory bridges exist, the most supported option is used.
+
+Bridge type        Start → end   Path                                       Quality
+simple long read      12 → 24    154, 88, 154                                99.999
+simple long read     -11 → -68   168                                         99.974
+simple long read      63 → -46   -138, 102, -138                             99.935
+miniasm                6 → 69                                                99.466
+miniasm               25 → 42    -183                                        99.250
+miniasm              -34 → 28                                                99.110
+miniasm              -78 → -47                                               98.846
+miniasm                4 → -91   151                                         98.521
+miniasm               39 → -74                                               98.468
+miniasm               57 → 20    158                                         98.466
+miniasm              -31 → -9    158                                         98.207
+miniasm              -15 → 23    -167, -211                                  98.196
+miniasm              -35 → -29   161                                         98.158
+miniasm              -53 → 68                                                97.859
+miniasm               -9 → -61   -161                                        97.823
+miniasm               23 → 75                                                97.685
+simple long read      78 → 29    168                                         97.594
+miniasm              -51 → -15   -167, -211                                  97.589
+miniasm              -74 → -43                                               97.499
+miniasm               13 → 21    164, 223, 150                               97.326
+miniasm              -70 → -34   164, 224, 150                               97.298
+miniasm              -16 → 52    132                                         96.672
+miniasm              -90 → -38                                               96.532
+miniasm               28 → 60    147, 177                                    95.920
+miniasm               83 → 39                                                95.889
+miniasm               37 → 3                                                 95.811
+miniasm                3 → 73                                                94.762
+miniasm              -43 → -92   183, -127, -175, 165                        93.914
+miniasm              -93 → 58    -159                                        93.519
+miniasm              -12 → -81   132                                         93.273
+miniasm               42 → 56    171, 216, 210, -169, 180, -118              92.577
+miniasm                2 → -30   -192, 218, 118, -180, 169, -202, -171       92.441
+miniasm              -64 → 82    206, -177, -147, 181, -118, -218, -191      92.378
+simple long read      62 → -50   104                                         91.967
+miniasm               69 → 67    171, 202, -169, 180, -118, -218, 192        91.888
+long read             54 → 6     -79                                         91.788
+miniasm               48 → -14                                               91.769
+miniasm               44 → -93   206, -177, -147, 181, -118, -218, 192       91.716
+long read             -7 → 47    -179, 126, 135, 130, 146, 178, 137,         91.585
+                                 -170, -117, -165, 115                             
+miniasm               65 → 57    171, 202, -169, 180, -118, -218, 192        91.436
+simple long read     -41 → 62    104                                         91.328
+miniasm              -50 → 25    -201, -215, -129, -200, 189, 152, 228,      91.157
+                                 182, 143, 212, -172                               
+long read              7 → 22    220, 116, 139, -131, 207, -231, 145         90.898
+miniasm              -30 → -19   126, -134, 130, 146                         90.744
+miniasm               76 → 49    -204, -217, -201, -215, -129, -203,         90.609
+                                 -142, 156, -163, 212, -172                        
+miniasm               72 → 66    -115, 165, 117                              90.357
+miniasm               41 → -70                                               90.337
+long read             35 → -11   172, -212, 163, -162, -230, -152, -187,     90.293
+                                 200, 129, 215, 201, 217, 204, 190                 
+miniasm               21 → -71   -145, 232, -207, 131, -139, -116            89.629
+simple long read     -86 → 10    159                                         89.507
+long read             64 → -18   -145, 231, -207, 131, -139, -116            89.396
+miniasm               58 → -36   140, 108, -166                              89.266
+miniasm              -19 → 54    186, -188, -143, -182, -228, -152, -189,    89.225
+                                 200, 129, 215, 201, 217, -157                     
+miniasm              -81 → 46    160, 197, 176, 181, -118, -218, 192         89.137
+long read              5 → 40    -145, 232, -208, 131, -139, -116, 94,       88.959
+                                 220, 116, 139, 221, 166, -108, -140,              
+                                 -131, 207, -231, 145                              
+long read            -26 → 48    166, -108, -140                             88.749
+miniasm               73 → 4     -124, -144, -198, -149, -133, 185, 194,     88.736
+                                 141                                               
+long read             26 → 36    79                                          88.691
+miniasm               20 → 83    157, -217, -201, -215, -129, -200, 189,     88.116
+                                 152, 228, 182, 143, 188, -186                     
+miniasm              -32 → -87   -124, -144, -198, -149, -133, 185, 194,     87.507
+                                 141                                               
+miniasm              -14 → -90   -192, 218, 118, -180, 169, -202, 177,       87.482
+                                 -206                                              
+miniasm               22 → -89   -192, 218, 118, -181, -176, -205, -210,     87.273
+                                 -160                                              
+long read             66 → 1     116, 139, -131, 207, -232, 145, 100,        86.816
+                                 116, 139, -131, 208, -232, 145                    
+miniasm              -89 → 13    -213, 163, -162, -230, -152, -187, -214,    86.478
+                                 203, 129, 215, 201, 217, 204                      
+long read             32 → 92    -115, 165, 117, 170, -106, 116, 139,        85.305
+                                 -131, 208, -232, 145                              
+long read             52 → 80    -141, -194, 184, 133, -170, -117, -165,     85.094
+                                 115                                               
+long read            -55 → 65    -145, 232, -208, 131, -139, -116, 97,       85.024
+                                 166, -108, -140, 99, 186, -188, -143,             
+                                 -182, -228, -152, -189, 200, 129, 215,            
+                                 201, 217, -157                                    
+long read             33 → 91    -167, -96, -151, -122, -215, -129, -203,    84.585
+                                 -142                                              
+miniasm              -84 → 37    183, -127, -121, -227, 120                  82.064
+miniasm              -71 → 72    172, -212, 163, -162, -230, -152, -187,     78.359
+                                 200, 129, 215, 201, 217, 204, 190, 109,           
+                                 140, 108, -166                                    
+long read            -27 → 61    116, 139, -131, 207, -232, 145, 103,        77.374
+                                 191, 218, 118, -181, 169, -202, 177, 209          
+long read            -77 → 85    125, -144, -199, 119, 185, 194, 141         75.702
+long read             16 → 45    116, 139, -131, 207, -232, 145              75.268
+miniasm               82 → -77   -145, 231, -207, 131, -139, -116, -128,     75.034
+                                 -178, -193, -145, 232, -207, 131, -139,           
+                                 -116, -130, -135, -126, 179                       
+long read             49 → -31   140, 108, -166, 98, -188, -143, -110,       74.559
+                                 -157                                              
+long read             75 → -56                                               71.488
+long read             67 → -17   -145, 232, -207, 131, -139, -116            71.438
+long read             24 → 5                                                 69.922
+long read             27 → 18    -192, 218, 118, -181, 147, 177, -206        68.441
+long read             51 → 76    -115, 165, 117, 170, 95, 116, 139, -131,    66.374
+                                 207, -231, 145                                    
+long read             55 → 38    -141, 195, 184, 133, 149, 199, 144, -125    65.795
+long read             86 → -45   116, 196, 166, -108, -140, 222, 139,        65.404
+                                 -131, 208, -232, 145                              
+miniasm              -87 → -53   -141, 195, 184, 133, 149, 199, 144,         65.128
+                                 -125, -148, -127, -121, -226, 120, -101,          
+                                 140, -107, -166                                   
+long read            -17 → 44    -192, 218, 118, -180, 169, -202, 177,       64.651
+                                 -206                                              
+long read             84 → -1    -209, -177, -147, 181, -118, -218, -191     58.718
+long read             40 → 33    -129, -200, 189, 152, 228, 162, -163,       58.673
+                                 213, -172                                         
+long read             80 → -8    -179, 126, 135, 130, 146, 178               53.296
+simple long read      60 → 2     219, 219, 219, 219, 219, 219, 219, 219,     43.633
+                                 219, 219, 219                                     
+long read             85 → -10   -170, -117, -165, 115                       43.179
+long read             -8 → 59                                                22.248
+long read             59 → 63                                                21.914
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/005_bridges_applied.gfa
+
+
+Bridged assembly graph (2024-08-20 17:46:47)
+--------------------------------------------
+    The assembly is now mostly finished and no more structural changes will be made. Ideally the assembly graph should now have one contig per replicon and no erroneous contigs (i.e. a complete assembly). If there are more contigs, then the assembly is not complete.
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/006_final_clean.gfa
+
+Component   Segments   Links   Length      N50         Longest segment   Status  
+        1          1       1   5,023,205   5,023,205         5,023,205   complete
+
+
+Rotating completed replicons (2024-08-20 17:46:47)
+--------------------------------------------------
+    Any completed circular contigs (i.e. single contigs which have one link connecting end to start) can have their start position changed without altering the sequence. For consistency, Unicycler now searches for a starting gene (dnaA or repA) in each such contig, and if one is found, the contig is rotated to start with that gene on the forward strand.
+
+Segment   Length      Depth   Starting gene     Position    Strand    Identity   Coverage
+      1   5,023,205   1.00x   UniRef90_Q8PRG2   3,758,218   forward      98.4%     100.0%
+
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/007_rotated.gfa
+
+
+Assembly complete (2024-08-20 17:48:57)
+---------------------------------------
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/assembly.gfa
+Saving /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_6066/WHRI_6066.unicycler/assembly.fasta
+

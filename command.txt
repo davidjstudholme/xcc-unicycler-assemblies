@@ -1,0 +1,23 @@
+
+for i in SRR27399090 SRR27397079 SRR27397231 SRR27397232 SRR27397233 SRR27397234 SRR27397525 SRR27397526 SRR27397676 SRR27397677 SRR27397678 SRR27397679 SRR27397680 ; do echo $i; filtlong --min_length 5000 --keep_percent 90 $i.fastq.gz | gzip  > $i.filtlong.fastq.gz ; done
+
+
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25183134_1_val_1.fq.gz -2 SRR25183134_2_val_2.fq.gz -l  SRR27399090.filtlong.fastq.gz -o WHRI_10018A.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR15305434_1_val_1.fq.gz -2 SRR15305434_2_val_2.fq.gz -l  SRR27397079.filtlong.fastq.gz -o NCPPB_464.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25378124_1_val_1.fq.gz -2 SRR25378124_2_val_2.fq.gz -l  SRR27397231.filtlong.fastq.gz -o WHRI_8853.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25378131_1_val_1.fq.gz -2 SRR25378131_2_val_2.fq.gz -l  SRR27397232.filtlong.fastq.gz -o WHRI_10053.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25378139_1_val_1.fq.gz -2 SRR25378139_2_val_2.fq.gz -l  SRR27397233.filtlong.fastq.gz -o WHRI_10022A.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25378138_1_val_1.fq.gz -2 SRR25378138_2_val_2.fq.gz -l  SRR27397234.filtlong.fastq.gz -o WHRI_10007A.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR29823154_1_val_1.fq.gz -2 SRR29823154_2_val_2.fq.gz -l  SRR27397525.filtlong.fastq.gz -o NCPPB_2970.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR29823158_1_val_1.fq.gz -2 SRR29823158_2_val_2.fq.gz -l  SRR27397526.filtlong.fastq.gz -o NCPPB_983.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25183094_1_val_1.fq.gz -2 SRR25183094_2_val_2.fq.gz -l  SRR27397676.filtlong.fastq.gz -o WHRI_8978.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25183103_1_val_1.fq.gz -2 SRR25183103_2_val_2.fq.gz -l  SRR27397677.filtlong.fastq.gz -o WHRI_8892A.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25183137_1_val_1.fq.gz -2 SRR25183137_2_val_2.fq.gz -l  SRR27397678.filtlong.fastq.gz -o WHRI_8497.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25205253_1_val_1.fq.gz -2 SRR25205253_2_val_2.fq.gz -l  SRR27397679.filtlong.fastq.gz -o WHRI_6066.unicycler
+/data/djs217/Unicycler-0.5.1/unicycler-runner.py -1 SRR25205263_1_val_1.fq.gz -2 SRR25205263_2_val_2.fq.gz -l  SRR27397680.filtlong.fastq.gz -o WHRI_6056.unicycler
+
+
+
+
+
+

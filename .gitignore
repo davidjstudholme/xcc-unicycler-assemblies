@@ -1,0 +1,27 @@
+*.fna
+*.contig
+*.fasta
+*~
+*.zip
+*/datasets
+*/ncbi_dataset
+*workdir/files
+*/checkm_out
+*/*.jsonl
+*.dmanifest
+*/md5sum.txt
+
+
+*quast_results/latest
+
+### BLAST-related files
+*.nhr
+*.nin
+*.not
+*.nsq
+*.ntf
+*.nto
+*.ndb
+
+wget-log
+

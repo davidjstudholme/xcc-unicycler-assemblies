@@ -1,0 +1,11 @@
+[samfaipath] build FASTA index...
+[M::mm_idx_gen::0.008*1.46] collected minimizers
+[M::mm_idx_gen::0.018*3.26] sorted minimizers
+[M::main::0.019*3.25] loaded/built the index for 1 target sequence(s)
+[M::mm_mapopt_update::0.020*3.07] mid_occ = 10
+[M::mm_idx_stat] kmer size: 17; skip: 10; is_hpc: 0; #seq: 1
+[M::mm_idx_stat::0.021*2.94] distinct minimizers: 10153 (99.36% are singletons); average occurrences: 1.009; average spacing: 5.513; total length: 56499
+[M::worker_pipeline::0.064*1.73] mapped 1 sequences
+[M::main] Version: 2.24-r1155-dirty
+[M::main] CMD: flye-minimap2 -x map-ont -t 16 -k 17 -a -p 0.5 -N 10 --sam-hit-only -L -K 1G -z 1000 -Q --secondary-seq -I 64G /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_10007A/sample_01.flye/40-polishing/filtered_contigs.fasta /data/djs217/PROJECTS/27_MinIon_assemblies/WHRI_10007A/sample_01.flye/30-contigger/graph_final.fasta
+[M::main] Real time: 0.068 sec; CPU: 0.114 sec; Peak RSS: 0.007 GB

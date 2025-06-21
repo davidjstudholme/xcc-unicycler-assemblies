@@ -1,0 +1,30 @@
+[2024-08-20 19:37:16] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-20 19:37:16] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-20 19:37:16] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-20 19:37:16] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-20 19:37:16] root: ERROR: Pipeline aborted
+[2024-08-21 09:43:16] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-21 09:43:16] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-21 09:43:16] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-21 09:43:16] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-21 09:43:16] root: ERROR: Pipeline aborted
+[2024-08-21 09:44:10] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-21 09:44:10] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-21 09:44:10] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-21 09:44:10] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-21 09:44:10] root: ERROR: Pipeline aborted
+[2024-08-21 09:47:03] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-21 09:47:03] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-21 09:47:03] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-21 09:47:03] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-21 09:47:03] root: ERROR: Pipeline aborted
+[2024-08-21 09:47:23] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-21 09:47:23] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-21 09:47:23] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-21 09:47:23] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-21 09:47:23] root: ERROR: Pipeline aborted
+[2024-08-21 09:48:00] root: INFO: Starting Flye 2.9.4-b1799
+[2024-08-21 09:48:00] root: DEBUG: Cmd: /data/djs217/anaconda3/envs/trycycler_env/bin/flye --nano-hq SRR29823154.nanopore.subsamples/sample_01.fastq --out-dir sample_01.flye --threads 16
+[2024-08-21 09:48:00] root: DEBUG: Python version: 3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]
+[2024-08-21 09:48:00] root: ERROR: Can't open /data/djs217/PROJECTS/27_MinIon_assemblies/NCPPB_2970/SRR29823154.nanopore.subsamples/sample_01.fastq
+[2024-08-21 09:48:00] root: ERROR: Pipeline aborted
